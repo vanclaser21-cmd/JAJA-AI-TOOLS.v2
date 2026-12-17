@@ -437,3 +437,161 @@ color:#d8d8d8;
 text-align:center;
 
 }
+
+/* Prompt card copy interface */
+.prompt-library {
+    display: block;
+    margin-top: 28px;
+}
+
+.prompt-tutorial {
+    margin: 0 0 24px;
+    padding: 24px 28px;
+    color: #f8fafc;
+    background: linear-gradient(135deg, rgba(69, 10, 10, .92), rgba(30, 41, 59, .96));
+    border: 1px solid rgba(248, 113, 113, .58);
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .24), inset 0 1px rgba(255, 255, 255, .05);
+}
+
+.prompt-tutorial h2 {
+    margin: 0 0 12px;
+    color: #fca5a5;
+    font: 700 clamp(18px, 2.5vw, 25px)/1.3 'Oxanium', sans-serif;
+    text-align: left;
+}
+
+.prompt-tutorial-warning {
+    margin: 0 0 16px;
+    padding: 14px 16px;
+    color: #fde68a;
+    background: rgba(120, 53, 15, .28);
+    border: 1px solid rgba(251, 191, 36, .35);
+    border-left: 4px solid #fbbf24;
+    border-radius: 12px;
+    font-weight: 800;
+    line-height: 1.6;
+}
+
+.prompt-tutorial ol {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    color: #e2e8f0;
+    list-style: none;
+    counter-reset: tutorial-step;
+}
+
+.prompt-tutorial li {
+    position: relative;
+    min-height: 54px;
+    padding: 15px 16px 15px 54px;
+    background: rgba(15, 23, 42, .62);
+    border: 1px solid rgba(148, 163, 184, .2);
+    border-radius: 14px;
+    line-height: 1.7;
+    counter-increment: tutorial-step;
+}
+
+.prompt-tutorial li::before {
+    content: counter(tutorial-step);
+    position: absolute;
+    top: 13px;
+    left: 14px;
+    display: grid;
+    width: 27px;
+    height: 27px;
+    place-items: center;
+    color: #082f49;
+    background: #7dd3fc;
+    border-radius: 50%;
+    font: 700 14px 'Oxanium', sans-serif;
+}
+
+.prompt-card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.prompt-choice-card {
+    position: relative;
+    display: flex;
+    min-height: 150px;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px;
+    overflow: hidden;
+    color: #f8fafc;
+    text-align: left;
+    background: linear-gradient(145deg, rgba(15, 23, 42, .96), rgba(8, 47, 73, .82));
+    border: 1px solid rgba(56, 189, 248, .28);
+    border-radius: 20px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .22), inset 0 1px rgba(255, 255, 255, .04);
+    cursor: pointer;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.prompt-choice-card:hover,
+.prompt-choice-card:focus-visible {
+    transform: translateY(-4px);
+    border-color: #38bdf8;
+    box-shadow: 0 14px 34px rgba(14, 165, 233, .2);
+    outline: none;
+}
+
+.prompt-choice-card.is-copied {
+    border-color: #4ade80;
+    background: linear-gradient(145deg, rgba(20, 83, 45, .88), rgba(8, 47, 73, .9));
+}
+
+.prompt-choice-number {
+    color: #38bdf8;
+    font: 700 13px 'Oxanium', sans-serif;
+    letter-spacing: .12em;
+}
+
+.prompt-choice-title {
+    width: 100%;
+    font: 700 19px/1.35 'Oxanium', sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.prompt-choice-hint {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.prompt-copy-status {
+    min-height: 24px;
+    margin-top: 18px;
+    color: #86efac;
+    font-size: 14px;
+    text-align: center;
+}
+
+.prompt-copy-status.is-error {
+    color: #fca5a5;
+}
+
+@media (max-width: 1000px) {
+    .prompt-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+    .prompt-tutorial { padding: 19px; }
+    .prompt-tutorial li { padding: 13px 13px 13px 48px; }
+    .prompt-tutorial li::before { left: 11px; }
+    .prompt-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .prompt-choice-card { min-height: 138px; padding: 17px; }
+    .prompt-choice-title { font-size: 16px; }
+}
+
+@media (max-width: 420px) {
+    .prompt-card-grid { grid-template-columns: 1fr; }
+}

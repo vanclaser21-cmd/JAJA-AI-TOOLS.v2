@@ -82,163 +82,17 @@ JAJA AI TOOLS - Prompt Siap Pakai
 
 </div>
 
-<section class="prompt-library">
-
-
-<div class="prompt-panel">
-
-
-<div class="card">
-
-
-<h2>
-🌐 Bahasa Prompt
-</h2>
-
-
-<select id="language">
-
-<option value="indonesia">
-🇮🇩 Indonesia
-</option>
-
-
-<option value="english">
-🇺🇸 English
-</option>
-
-
-</select>
-
-
-</div>
-
-
-
-
-<div class="card">
-
-
-<h2>
-⚡ Pilih Prompt
-</h2>
-
-
-<select id="category">
-
-
-<option value="motionDetail">
-🎬 Motion Control Detail
-</option>
-
-
-<option value="motionSimple">
-🎥 Motion Control Sederhana
-</option>
-
-
-<option value="faceSwap">
-🎭 Ganti Wajah Avatar
-</option>
-
-
-<option value="faceLighting">
-💡 Natural Face Lighting
-</option>
-
-
-<option value="replaceBackground">
-🌍 Ganti Tempat / Background
-</option>
-
-
-<option value="backgroundLighting">
-🏠 Lighting Ruangan
-</option>
-
-
-<option value="avatarCloseUp">
-🧍 Avatar Close Up
-</option>
-
-
-<option value="avatarFullBody">
-🚶 Avatar Full Body
-</option>
-
-
-<option value="cosplay">
-👘 Cosplay
-</option>
-
-
-<option value="outfitPoseBackground">
-✨ Outfit + Pose + Background
-</option>
-
-
-<option value="extendMotion">
-🔗 Sambung Video Motion
-</option>
-
-
-<option value="sceneLock">
-🔒 Scene Prompt Lock
-</option>
-
-
-<option value="flowLock">
-🛡 Flow Command Lock
-</option>
-
-
-<option value="identityLock">
-🔒 Identity Lock Prompt
-</option>
-
-
-</select>
-
-
-</div>
-
-
-</div>
-
-<div class="prompt-result card">
-
-
-<h2 id="promptTitle">
-
-🎬 Motion Control Detail
-
-</h2>
-
-
-
-<textarea id="promptText" readonly>
-
-</textarea>
-
-
-
-<div class="button-group">
-
-
-<button id="copyPrompt">
-
-📋 COPY PROMPT
-
-</button>
-
-
-</div>
-
-
-</div>
-
-
-
+<section class="prompt-library" aria-label="Prompt siap pakai">
+    <aside class="prompt-tutorial" aria-labelledby="promptTutorialTitle">
+        <h2 id="promptTutorialTitle">PENTING GESS BACA DULU SEBELUM PAKAI</h2>
+        <p class="prompt-tutorial-warning">HANYA UNTUK YANG UDAH GEDE DAN CUKUP PENGALAMAN YA, BOCIL DILARANG KERAS PAKE !! AREA TERLARANG</p>
+        <ol>
+            <li>UNTUK PEMILIHAN GAMBAR KHUSUS UNTUK SENAM JARI, PASTIKAN SETENGAH TANGAN BERADA DI LUAR FRAME, MULAI DARI PERGELANGAN TANGAN SAMPAI SIKUT, JIKA TANGAN TIDAK TERLALU MASUK ATAU TERLALU TERLIHAT HASIL AKHIR AKAN SANGAT MEMPERNGARUHI</li>
+            <li>UNTUK PROMPT YANG LAINNYA AMAN BISA LANGSUNG DI PAKE DI FARMING APAPUN WIDE, MEDIUM, CLOSE-UP. TINGGAL SESUAIAKAN DENGAN KEIINGINAN DAN SELERA MASING MASING</li>
+        </ol>
+    </aside>
+    <div class="prompt-card-grid" id="promptCardGrid" aria-live="polite"></div>
+    <p class="prompt-copy-status" id="promptCopyStatus" role="status" aria-live="polite"></p>
 </section>
 
 
@@ -247,8 +101,9 @@ JAJA AI TOOLS - Prompt Siap Pakai
 
 
 
-<script src="../js/prompt-data.js"></script>
 
+
+<script src="../js/prompt-data.js"></script>
 <script src="../js/prompt-library.js"></script>
 
 
