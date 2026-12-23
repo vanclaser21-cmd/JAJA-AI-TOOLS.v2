@@ -102,9 +102,29 @@ const promptCards = [
 7-9 Second : setelah mematuk Wanita mengangkat kepalanya lalu menatap frame dengan tatapan melas, di mulutnya menetes air.`
     },
     {
-        title: "colpem.",
+        title: "ngemut ngerangkak gemeter",
+        prompt: `PASTE DISINI BOS`
+    },
+    {
+        title: "colpem close-up",
         prompt: `0-3 second : Wanita mengerakan pergelangan tangan yang tetap terulur seperti mengelus secara cepat dan konstan. pergelangan tangan tetap tidak terlihat di frame dan tetap terulur ke sudut Bawah frame. mulut sedikit terbuka, alis berkerut, menahan suara agar tidak keluar.
 3-8 Second : usapan dan elusan semakin cepat dan konstan. tubuhnya gemetar hebat tanpa henti, punggung melengkung,  alis berkerut. suara tertahan lolos keluar lalu makin keras sampai akhir klip. kepala mendangak ke atas, mulut terbuka, keringat mengucur, air keluar dari mulut, Suara napas pecah berulang, dengung ruangan.`
+    },
+    {
+        title: "colpem wide",
+        prompt: `PASTE DISINI BOS`
+    },
+    {
+        title: "Jilpem",
+        prompt: `PASTE DISINI BOS`
+    },
+    {
+        title: "duduk berhadapan santai",
+        prompt: `PASTE DISINI BOS`
+    },
+    {
+        title: "duduk berhadapan ngegas",
+        prompt: `PASTE DISINI BOS`
     }
 ];
 
