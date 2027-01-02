@@ -1,14 +1,40 @@
 const promptCardGrid = document.getElementById("promptCardGrid");
 const promptCopyStatus = document.getElementById("promptCopyStatus");
+const promptCategoryGrid = document.getElementById("promptCategoryGrid");
+
+const promptCategories = [
+    { id: "static", title: "Pemersatu Bangsa Static" },
+    { id: "pov-tangan-cowok", title: "Pemersatu Bangsa POV- Isi Tangan Cowok" },
+    { id: "selfie", title: "Pemersatu Bangsa Selfie" },
+    { id: "frank-pasangan", title: "Pemersatu Bangsa Frank Pasangan" }
+];
+
+let activePromptCategory = "static";
 
 function renderPromptCards() {
     if (!promptCardGrid || !Array.isArray(promptCards)) return;
 
-    promptCardGrid.innerHTML = promptCards.map((card, index) => `
+    const visibleCards = promptCards.filter(card => (card.category || "static") === activePromptCategory);
+    promptCardGrid.innerHTML = visibleCards.map(card => {
+        const index = promptCards.indexOf(card);
+        return `
         <button class="prompt-choice-card" type="button" data-prompt-index="${index}">
             <span class="prompt-choice-number">${String(index + 1).padStart(2, "0")}</span>
             <span class="prompt-choice-title">${escapePromptTitle(card.title)}</span>
             <span class="prompt-choice-hint">KLIK UNTUK COPY</span>
+        </button>
+    `;
+    }).join("");
+}
+
+function renderPromptCategories() {
+    if (!promptCategoryGrid) return;
+
+    promptCategoryGrid.innerHTML = promptCategories.map(category => `
+        <button class="prompt-category-card${category.id === activePromptCategory ? " is-active" : ""}"
+                type="button" data-prompt-category="${category.id}">
+            <span class="prompt-category-title">${escapePromptTitle(category.title)}</span>
+            <span class="prompt-category-hint">BUKA CARD</span>
         </button>
     `).join("");
 }
@@ -57,4 +83,14 @@ promptCardGrid?.addEventListener("click", async event => {
     window.setTimeout(() => cardButton.classList.remove("is-copied"), 1100);
 });
 
+promptCategoryGrid?.addEventListener("click", event => {
+    const categoryButton = event.target.closest("[data-prompt-category]");
+    if (!categoryButton) return;
+
+    activePromptCategory = categoryButton.dataset.promptCategory;
+    renderPromptCategories();
+    renderPromptCards();
+});
+
+renderPromptCategories();
 renderPromptCards();
